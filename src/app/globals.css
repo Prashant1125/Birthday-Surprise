@@ -48,7 +48,7 @@ body {
 .waving-text span {
   position: relative;
   display: inline-block;
-  animation: wave-animation 1.5s infinite;
+  animation: wave-animation 3s infinite;
   animation-delay: calc(0.1s * var(--i));
 }
 
