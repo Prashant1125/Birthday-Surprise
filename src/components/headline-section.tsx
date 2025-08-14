@@ -3,7 +3,7 @@ export function HeadlineSection() {
 
   return (
     <h1 className="text-4xl md:text-6xl font-black text-center text-primary-foreground glow waving-text" aria-label={text}>
-      {text.split("").map((char, index) => (
+      {Array.from(text).map((char, index) => (
         <span key={index} style={{'--i': index} as React.CSSProperties}>
           {char === ' ' ? '\u00A0' : char}
         </span>
