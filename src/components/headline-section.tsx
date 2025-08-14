@@ -1,11 +1,8 @@
 export function HeadlineSection() {
   const lines = [
-    "A small surprise",
-    "gift 🎁 by",
-    "sakha",
-    "for its",
-    "beautiful",
-    "Sakhii 🍫",
+    "A small surprise gift 🎁",
+    "by sakha for its",
+    "beautiful Sakhii 🍫",
   ];
   const fullText = lines.join(" ");
   let charIndex = 0;
