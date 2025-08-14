@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import * as Tone from 'tone';
 import { Button } from './ui/button';
-import { Music, Pause, Play } from 'lucide-react';
+import { Music } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const Equalizer = () => (
@@ -24,42 +24,43 @@ const Equalizer = () => (
 export default function MusicControl() {
   const [isPlaying, setIsPlaying] = useState(false);
   const playerRef = useRef<Tone.Player | null>(null);
-  const synthRef = useRef<Tone.Synth | null>(null);
-  
+
   useEffect(() => {
-    synthRef.current = new Tone.Synth().toDestination();
+    // Radha Kaise Na Jale notes (simplified)
+    const radhaKaiseNaJale = [
+      ['E4', '8n'], ['G4', '8n'], ['A4', '4n'], ['G4', '8n'], ['E4', '8n'], 
+      ['D4', '4n'], ['C4', '4n'], 
+      ['E4', '8n'], ['G4', '8n'], ['A4', '4n'], ['B4', '4n'], ['A4', '4n'], 
+      ['G4', '2n'],
+      ['A4', '8n'], ['B4', '8n'], ['C5', '4n'], ['B4', '8n'], ['A4', '8n'],
+      ['G4', '4n'], ['E4', '4n'],
+      ['G4', '8n'], ['A4', '8n'], ['B4', '4n'], ['A4', '4n'], ['G4', '4n'],
+      ['E4', '2n']
+    ];
+    
+    const synth = new Tone.Synth().toDestination();
+    const part = new Tone.Part((time, note) => {
+      synth.triggerAttackRelease(note.note, note.duration, time);
+    }, radhaKaiseNaJale.map(([note, duration], i) => ({ time: i * 0.4, note, duration }))).start(0);
+    
+    part.loop = true;
+    part.loopEnd = radhaKaiseNaJale.length * 0.4;
+    
+    // Clean up on unmount
     return () => {
-      synthRef.current?.dispose();
+      part.dispose();
+      synth.dispose();
     };
   }, []);
 
   const togglePlay = async () => {
-    if (!synthRef.current) return;
-
     await Tone.start();
     if (isPlaying) {
-      Tone.Transport.stop();
+      Tone.Transport.pause();
       setIsPlaying(false);
     } else {
-        const now = Tone.now();
-        const synth = synthRef.current;
-        const notes = [
-            ['C4', '8n', now], ['C4', '8n', now + 0.2], ['D4', '4n', now + 0.4], ['C4', '4n', now + 0.8], ['F4', '4n', now + 1.2], ['E4', '2n', now + 1.6],
-            ['C4', '8n', now + 2.4], ['C4', '8n', now + 2.6], ['D4', '4n', now + 2.8], ['C4', '4n', now + 3.2], ['G4', '4n', now + 3.6], ['F4', '2n', now + 4],
-            ['C4', '8n', now + 4.8], ['C4', '8n', now + 5], ['C5', '4n', now + 5.2], ['A4', '4n', now + 5.6], ['F4', '4n', now + 6], ['E4', '4n', now + 6.4], ['D4', '2n', now + 6.8]
-        ];
-
-        notes.forEach(([note, duration, time]) => {
-            synth.triggerAttackRelease(note as string, duration as Tone.Unit.Time, time as number);
-        });
-
-      setIsPlaying(true);
-      // Automatically set playing to false when tune ends
-      Tone.Transport.scheduleOnce(() => {
-        setIsPlaying(false);
-      }, now + 7);
-      
       Tone.Transport.start();
+      setIsPlaying(true);
     }
   };
 

@@ -66,33 +66,20 @@ const Balloon = ({ x, delay }: { x: number; delay: number }) => {
 export function HeroSection() {
   const [isRevealed, setIsRevealed] = useState(false);
   const [confetti, setConfetti] = useState<JSX.Element[]>([]);
-  const [synth, setSynth] = useState<Tone.Synth | null>(null);
-
-  useEffect(() => {
-    setSynth(new Tone.Synth().toDestination());
-  }, []);
-
-  const playBirthdayTune = () => {
-    if (!synth) return;
+  
+  const handleClick = () => {
+    if (isRevealed) return;
+    setIsRevealed(true);
 
     if (Tone.context.state !== 'running') {
       Tone.start();
     }
-    const now = Tone.now();
-    const notes = [
-      ['C4', '8n', now], ['C4', '8n', now + 0.2], ['D4', '4n', now + 0.4], ['C4', '4n', now + 0.8], ['F4', '4n', now + 1.2], ['E4', '2n', now + 1.6],
-      ['C4', '8n', now + 2.4], ['C4', '8n', now + 2.6], ['D4', '4n', now + 2.8], ['C4', '4n', now + 3.2], ['G4', '4n', now + 3.6], ['F4', '2n', now + 4],
-      ['C4', '8n', now + 4.8], ['C4', '8n', now + 5], ['C5', '4n', now + 5.2], ['A4', '4n', now + 5.6], ['F4', '4n', now + 6], ['E4', '4n', now + 6.4], ['D4', '2n', now + 6.8]
-    ];
-    notes.forEach(([note, duration, time]) => {
-      synth.triggerAttackRelease(note as string, duration as Tone.Unit.Time, time as number);
-    });
-  };
-
-  const handleClick = () => {
-    if (isRevealed) return;
-    setIsRevealed(true);
-    playBirthdayTune();
+    
+    // Trigger music from music-control component
+    const musicButton = document.querySelector('button.fixed.bottom-4.right-4') as HTMLButtonElement | null;
+    if(musicButton) {
+      musicButton.click();
+    }
 
     const newConfetti = Array.from({ length: 50 }).map((_, i) => (
       <ConfettiPiece

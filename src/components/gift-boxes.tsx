@@ -4,18 +4,19 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const greetings = [
-  { id: 1, text: "Stay blessed!", emoji: "🍫" },
-  { id: 2, text: "Keep smiling!", emoji: "🎂" },
-  { id: 3, text: "Lots of love!", emoji: "🥰" },
-  { id: 4, text: "Have a great year!", emoji: "🎁" },
+  { id: 1, text: "You are an angel!", emoji: "🍫", bgColor: "bg-primary/20", textColor: "text-primary-foreground" },
+  { id: 2, text: "You are my best ever friend!", emoji: "🎂", bgColor: "bg-accent/30", textColor: "text-accent-foreground" },
+  { id: 3, text: "Take care of you.", emoji: "🥰", bgColor: "bg-secondary/40", textColor: "text-secondary-foreground" },
+  { id: 4, text: "Love you a lot, Sakhii!", emoji: "🎁", bgColor: "bg-muted", textColor: "text-muted-foreground" },
 ];
 
 export function GiftBoxes() {
-  const [openedGiftId, setOpenedGiftId] = useState<number | null>(null);
+  const [openedGiftIds, setOpenedGiftIds] = useState<number[]>([]);
 
   const handleOpen = (id: number) => {
-    setOpenedGiftId(id);
-    setTimeout(() => setOpenedGiftId(null), 2000); // Auto-close after 2 seconds
+    if (!openedGiftIds.includes(id)) {
+      setOpenedGiftIds([...openedGiftIds, id]);
+    }
   };
 
   return (
@@ -23,7 +24,7 @@ export function GiftBoxes() {
       {greetings.map((greet, index) => (
         <div key={greet.id} className="relative aspect-square">
           <AnimatePresence>
-            {openedGiftId !== greet.id ? (
+            {!openedGiftIds.includes(greet.id) ? (
               <motion.button
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -41,11 +42,10 @@ export function GiftBoxes() {
               <motion.div
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.5, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="absolute inset-0 flex items-center justify-center bg-card rounded-lg shadow-lg p-4"
+                className={`absolute inset-0 flex items-center justify-center rounded-lg shadow-lg p-4 ${greet.bgColor}`}
               >
-                <p className="text-center font-semibold text-lg text-primary-foreground">{greet.text}</p>
+                <p className={`text-center font-semibold text-lg ${greet.textColor}`}>{greet.text}</p>
               </motion.div>
             )}
           </AnimatePresence>
