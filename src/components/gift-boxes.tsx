@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GiftIcon } from './icons';
 
 const greetings = [
-  { id: 1, text: "Stay blessed!" },
-  { id: 2, text: "Keep smiling!" },
-  { id: 3, text: "Lots of love!" },
-  { id: 4, text: "Have a great year!" },
+  { id: 1, text: "Stay blessed!", emoji: "🍫" },
+  { id: 2, text: "Keep smiling!", emoji: "🎂" },
+  { id: 3, text: "Lots of love!", emoji: "🥰" },
+  { id: 4, text: "Have a great year!", emoji: "🎁" },
 ];
 
 export function GiftBoxes() {
@@ -34,7 +33,9 @@ export function GiftBoxes() {
                 className="w-full h-full flex items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
                 aria-label={`Open gift with message: ${greet.text}`}
               >
-                <GiftIcon className="w-24 h-24 text-primary transition-transform duration-300 group-hover:scale-110" />
+                <div className="text-6xl md:text-7xl transition-transform duration-300 group-hover:scale-110">
+                    {greet.emoji}
+                </div>
               </motion.button>
             ) : (
               <motion.div
