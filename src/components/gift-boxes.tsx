@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const greetings = [
-  { id: 1, text: "You are an angel!", emoji: "🍫", bgColor: "bg-primary/20", textColor: "text-primary-foreground" },
-  { id: 2, text: "You are my best ever friend!", emoji: "🎂", bgColor: "bg-accent/30", textColor: "text-accent-foreground" },
-  { id: 3, text: "Take care of you.", emoji: "🥰", bgColor: "bg-secondary/40", textColor: "text-secondary-foreground" },
-  { id: 4, text: "Love you a lot, Sakhii!", emoji: "🎁", bgColor: "bg-muted", textColor: "text-muted-foreground" },
+  { id: 1, text: "Keep smiling, Sakhii — the world looks brighter with your joy!", emoji: "😊", bgColor: "bg-primary/20", textColor: "text-primary-foreground" },
+  { id: 2, text: "May your birthday be packed with giggles, surprises, and happy vibes!", emoji: "🎉", bgColor: "bg-accent/30", textColor: "text-accent-foreground" },
+  { id: 3, text: "A big smile for the sweetest soul — happy birthday, Sakhii!", emoji: "💖", bgColor: "bg-secondary/40", textColor: "text-secondary-foreground" },
+  { id: 4, text: "Smile wide today, because you deserve every ounce of happiness!", emoji: "🌸", bgColor: "bg-muted", textColor: "text-muted-foreground" },
 ];
 
 export function GiftBoxes() {
