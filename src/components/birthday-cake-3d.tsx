@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const RotatingText = ({ text }: { text: string }) => {
@@ -39,19 +38,16 @@ export function BirthdayCake3D() {
   return (
     <div className="relative flex justify-center items-center w-[300px] h-[300px] md:w-[450px] md:h-[450px] mx-auto">
       <motion.div
-        className="relative w-[200px] h-[200px] md:w-[250px] md:h-[250px] z-10"
+        className="relative w-[200px] h-[200px] md:w-[280px] md:h-[280px] z-10"
         animate={{ rotateY: [0, 360] }}
         transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
         style={{ transformStyle: 'preserve-3d' }}
       >
-        <Image
-          src="https://placehold.co/600x600/FFD166/4A4A4A.png?text=KRISHNA+JI+ALWAYS+WITH+YOU+FOR+EVERYTHING"
-          alt="Colorful representation with a spiritual message"
-          width={600}
-          height={600}
-          data-ai-hint="colorful spiritual"
-          className="rounded-full shadow-2xl object-cover"
-        />
+        <div className="w-full h-full rounded-full shadow-2xl object-cover bg-white border-4 border-blue-400 flex items-center justify-center text-center p-4">
+          <span className="text-3xl font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-transparent bg-clip-text">
+            Krishna is ever your guide and support
+          </span>
+        </div>
       </motion.div>
 
       <RotatingText text={rotatingText} />
