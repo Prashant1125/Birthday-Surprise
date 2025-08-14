@@ -45,11 +45,11 @@ export function BirthdayCake3D() {
         style={{ transformStyle: 'preserve-3d' }}
       >
         <Image
-          src="https://placehold.co/600x600/6C5CE7/FFFFFF.png?text=%7C%7C%20कृष्ण%20सदा%20सहायते%20%7C%7C"
-          alt="Colorful representation of Radha Krishna"
+          src="https://placehold.co/600x600/FFD166/4A4A4A.png?text=KRISHNA+JI+ALWAYS+WITH+YOU+FOR+EVERYTHING"
+          alt="Colorful representation with a spiritual message"
           width={600}
           height={600}
-          data-ai-hint="radha krishna colorful"
+          data-ai-hint="colorful spiritual"
           className="rounded-full shadow-2xl object-cover"
         />
       </motion.div>
