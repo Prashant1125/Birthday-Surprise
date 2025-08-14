@@ -1,6 +1,6 @@
 import { HeroSection } from "@/components/hero-section";
 import { GiftBoxes } from "@/components/gift-boxes";
-import { RadhaKrishna3D } from "@/components/radha-krishna-3d";
+import { BirthdayCake3D } from "@/components/birthday-cake-3d";
 import { MessageCard } from "@/components/message-card";
 import { HeadlineSection } from "@/components/headline-section";
 import { PhotoGallery } from "@/components/photo-gallery";
@@ -25,9 +25,9 @@ export default function Home() {
         <section id="blessings" className="py-16 sm:py-24 bg-card">
           <div className="container mx-auto">
              <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 text-primary-foreground">
-              Divine Blessings
+              A Special Cake For You
             </h2>
-            <RadhaKrishna3D />
+            <BirthdayCake3D />
           </div>
         </section>
         

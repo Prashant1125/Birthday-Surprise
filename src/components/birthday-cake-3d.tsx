@@ -15,21 +15,21 @@ const Sparkle = ({ top, left, delay }: { top: string; left: string; delay: numbe
   </motion.div>
 );
 
-export function RadhaKrishna3D() {
+export function BirthdayCake3D() {
   return (
     <div className="relative flex justify-center items-center">
       <motion.div
-        className="relative w-[250px] h-[375px] md:w-[320px] md:h-[480px]"
+        className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px]"
         animate={{ rotateY: [0, 360] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
         style={{ transformStyle: 'preserve-3d' }}
       >
         <Image
-          src="https://placehold.co/400x600.png"
-          alt="3D representation of Radha Krishna"
-          width={400}
+          src="https://placehold.co/600x600.png"
+          alt="3D representation of a birthday cake"
+          width={600}
           height={600}
-          data-ai-hint="radha krishna statue"
+          data-ai-hint="chocolate birthday cake"
           className="rounded-2xl shadow-2xl object-cover"
         />
       </motion.div>
