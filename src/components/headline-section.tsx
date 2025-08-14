@@ -1,13 +1,26 @@
 export function HeadlineSection() {
-  const text = "A small surprise by Sakha for a beautiful Sakhii";
+  const lines = [
+    "A small surprise",
+    "gift 🎁 by",
+    "sakha",
+    "for its",
+    "beautiful",
+    "Sakhii 🍫",
+  ];
+  const fullText = lines.join(" ");
+  let charIndex = 0;
 
   return (
-    <h1 className="text-4xl md:text-5xl font-black text-center glow waving-text" aria-label={text}>
-      {Array.from(text).map((char, index) => (
-        <span key={index} style={{'--i': index} as React.CSSProperties}>
-          {char === ' ' ? '\u00A0' : char}
-        </span>
+    <div className="text-4xl md:text-5xl font-black text-center glow" aria-label={fullText}>
+      {lines.map((line, lineIndex) => (
+        <div key={lineIndex} className="waving-text block">
+          {Array.from(line).map((char, index) => (
+            <span key={index} style={{ '--i': charIndex++ } as React.CSSProperties}>
+              {char === ' ' ? '\u00A0' : char}
+            </span>
+          ))}
+        </div>
       ))}
-    </h1>
+    </div>
   );
 }
