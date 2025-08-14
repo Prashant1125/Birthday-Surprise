@@ -33,7 +33,7 @@ const RotatingText = ({ text }: { text: string }) => {
 };
 
 export function BirthdayCake3D() {
-  const rotatingText = '👣🦚🧿💙🦚📿𓃖👣🪈||कृष्णसदासहायते||🪈🦚🪷';
+  const rotatingText = '🪔🦚🪷🐚🪕🦢||कृष्णसदासहायते||🪔🦚🪷🐚🪕🦢';
 
   return (
     <div className="relative flex justify-center items-center w-[350px] h-[350px] md:w-[500px] md:h-[400px] mx-auto">
