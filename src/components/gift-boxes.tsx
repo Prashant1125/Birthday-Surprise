@@ -46,9 +46,9 @@ export function GiftBoxes() {
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className={`absolute inset-0 flex items-center justify-center rounded-lg shadow-lg p-3 md:p-4 border-2 border-white ${greet.bgColor}`}
+                className={`absolute inset-0 flex items-center justify-center rounded-lg shadow-lg p-2 md:p-4 border-2 border-white ${greet.bgColor}`}
               >
-                <p className={`text-center font-semibold text-base md:text-lg ${greet.textColor}`}>{greet.text}</p>
+                <p className={`text-center font-semibold text-sm md:text-base ${greet.textColor}`}>{greet.text}</p>
               </motion.div>
             )}
           </AnimatePresence>
