@@ -17,14 +17,14 @@ const RotatingText = ({ text }: { text: string }) => {
           return (
             <motion.span
               key={i}
-              className="absolute top-1/2 left-1/2 text-lg md:text-2xl font-bold"
+              className="absolute top-1/2 left-1/2 text-lg md:text-xl font-bold"
               style={{
                 transform: `rotate(${angle}deg) translate(180px) rotate(-${angle}deg)`,
                 transformOrigin: '0 0',
                 color: `hsl(${(i * 360) / characters.length}, 90%, 70%)`,
               }}
             >
-              {char}
+              {char === ' ' ? '\u00A0' : char}
             </motion.span>
           );
         })}
@@ -34,7 +34,7 @@ const RotatingText = ({ text }: { text: string }) => {
 };
 
 export function BirthdayCake3D() {
-  const rotatingText = '👣🦚🧿💙🦚📿𓃖👣🪈|| कृष्ण सदा सहायते ||';
+  const rotatingText = '👣🦚🧿💙🦚📿𓃖👣🪈||कृष्णसदासहायते||';
 
   return (
     <div className="relative flex justify-center items-center w-[300px] h-[300px] md:w-[450px] md:h-[450px] mx-auto">
@@ -46,10 +46,10 @@ export function BirthdayCake3D() {
       >
         <Image
           src="https://placehold.co/600x600.png"
-          alt="3D representation of a birthday cake"
+          alt="Colorful representation of Radha Krishna"
           width={600}
           height={600}
-          data-ai-hint="chocolate birthday cake"
+          data-ai-hint="radha krishna colorful"
           className="rounded-full shadow-2xl object-cover"
         />
       </motion.div>

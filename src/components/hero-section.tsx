@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as Tone from 'tone';
-import { CakeIcon, SparkleIcon } from './icons';
+import { SparkleIcon } from './icons';
 
 const ConfettiPiece = ({ x, y, rotation, color }: { x: number; y: number; rotation: number; color: string }) => {
   return (
@@ -13,7 +13,7 @@ const ConfettiPiece = ({ x, y, rotation, color }: { x: number; y: number; rotati
         left: `${x}%`,
         top: `${y}%`,
         backgroundColor: color,
-        width: '10px',
+        width: '10-px',
         height: '10px',
         opacity: 0,
       }}
@@ -75,10 +75,12 @@ export function HeroSection() {
       Tone.start();
     }
     
-    // Trigger music from music-control component
     const musicButton = document.querySelector('button.fixed.bottom-4.right-4') as HTMLButtonElement | null;
     if(musicButton) {
-      musicButton.click();
+      const isPlaying = musicButton.getAttribute('data-playing') === 'true';
+      if (!isPlaying) {
+        musicButton.click();
+      }
     }
 
     const newConfetti = Array.from({ length: 50 }).map((_, i) => (
@@ -119,7 +121,7 @@ export function HeroSection() {
             >
               <h2 className="text-2xl md:text-4xl font-bold text-white mb-8 drop-shadow-lg">Click the Cake to Begin 🎉</h2>
               <button onClick={handleClick} className="group focus:outline-none" aria-label="Reveal birthday message">
-                <CakeIcon className="w-64 h-64 md:w-80 md:h-80 text-white drop-shadow-2xl transition-transform duration-300 group-hover:scale-105" />
+                <div className="text-[10rem] md:text-[12rem] drop-shadow-2xl transition-transform duration-300 group-hover:scale-105">🎂</div>
               </button>
             </motion.div>
           ) : (
