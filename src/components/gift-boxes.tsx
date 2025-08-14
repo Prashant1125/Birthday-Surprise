@@ -34,7 +34,7 @@ export function GiftBoxes() {
                 className="w-full h-full flex items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
                 aria-label={`Open gift with message: ${greet.text}`}
               >
-                <div className="text-6xl md:text-7xl transition-transform duration-300 group-hover:scale-110">
+                <div className="text-6xl md:text-7xl transition-transform duration-300 group-hover:scale-110 p-4 border-4 border-dashed border-primary/50 rounded-full">
                     {greet.emoji}
                 </div>
               </motion.button>
@@ -43,7 +43,7 @@ export function GiftBoxes() {
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className={`absolute inset-0 flex items-center justify-center rounded-full shadow-lg p-4 border-4 border-white ${greet.bgColor}`}
+                className={`absolute inset-0 flex items-center justify-center rounded-lg shadow-lg p-4 border-2 border-white ${greet.bgColor}`}
               >
                 <p className={`text-center font-semibold text-lg ${greet.textColor}`}>{greet.text}</p>
               </motion.div>

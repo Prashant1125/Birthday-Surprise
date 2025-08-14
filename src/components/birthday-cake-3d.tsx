@@ -45,7 +45,7 @@ export function BirthdayCake3D() {
         style={{ transformStyle: 'preserve-3d' }}
       >
         <Image
-          src="https://placehold.co/600x600/f8b400/3A3A3A.png?text=कृष्णं%20सदा%20सहायते"
+          src="https://placehold.co/600x600/6C5CE7/FFFFFF.png?text=%7C%7C%20कृष्ण%20सदा%20सहायते%20%7C%7C"
           alt="Colorful representation of Radha Krishna"
           width={600}
           height={600}
