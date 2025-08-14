@@ -62,7 +62,7 @@ body {
 }
 
 .glow {
-  text-shadow: 0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary)), 0 0 20px #ff9a9e, 0 0 30px #ff9a9e;
+  text-shadow: 0 0 5px #60a5fa, 0 0 10px #60a5fa, 0 0 20px #3b82f6, 0 0 30px #3b82f6;
 }
 
 .gradient-bg {
