@@ -31,12 +31,15 @@ export function GiftBoxes() {
                 exit={{ scale: 0.5, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20, delay: index * 0.1 }}
                 onClick={() => handleOpen(greet.id)}
-                className="w-full h-full flex items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
+                className="w-full h-full flex flex-col items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
                 aria-label={`Open gift with message: ${greet.text}`}
               >
                 <div className="text-5xl md:text-7xl transition-transform duration-300 group-hover:scale-110 p-3 md:p-4 border-4 border-dashed border-primary/50 rounded-full">
                     {greet.emoji}
                 </div>
+                <span className="mt-2 text-sm font-semibold text-primary/80 group-hover:text-primary transition-colors">
+                  Tap me!
+                </span>
               </motion.button>
             ) : (
               <motion.div
