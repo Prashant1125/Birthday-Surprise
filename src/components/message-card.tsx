@@ -11,9 +11,9 @@ export function MessageCard() {
       </CardHeader>
       <CardContent className="text-center">
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-          Dear Sakhii,
+          Happy Birthday, Sakhii! 🎉
           <br />
-          May your day be filled with joy, blessings, and unforgettable moments. Keep shining always.
+          On this beautiful day, I wish your life to be as colorful as balloons, as sweet as cake, and as bright as your smile. May every sunrise bring new hope, every sunset leave you with beautiful memories, and every moment in between fill your heart with pure joy. You’re not just special today, you’re a blessing every day. Keep shining, keep smiling, and may this year be your most magical yet. 💐💫
         </p>
         <div className="flex justify-center gap-4 mt-6">
           <Star className="w-6 h-6 text-yellow-400" />
