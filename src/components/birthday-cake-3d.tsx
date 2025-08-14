@@ -33,17 +33,17 @@ const RotatingText = ({ text }: { text: string }) => {
 };
 
 export function BirthdayCake3D() {
-  const rotatingText = '👣🦚🧿💙🦚📿𓃖👣🪈||कृष्णसदासहायते||';
+  const rotatingText = '👣🦚🧿💙🦚📿𓃖👣🪈||कृष्णसदासहायते||🪈🦚🪷';
 
   return (
     <div className="relative flex justify-center items-center w-[350px] h-[350px] md:w-[500px] md:h-[400px] mx-auto">
       <motion.div
         className="relative w-[300px] h-[200px] md:w-[400px] md:h-[250px] z-10"
-        animate={{ rotateY: [0, 360] }}
-        transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+        animate={{ rotateY: [0, 180, 0] }}
+        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformStyle: 'preserve-3d' }}
       >
-        <div className="w-full h-full rounded-2xl shadow-2xl object-cover bg-white border-4 border-blue-400 flex items-center justify-center text-center p-6">
+        <div className="w-full h-full rounded-2xl shadow-2xl object-cover bg-white flex items-center justify-center text-center p-6">
           <span className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-transparent bg-clip-text">
             Krishna is ever your guide and support
           </span>
