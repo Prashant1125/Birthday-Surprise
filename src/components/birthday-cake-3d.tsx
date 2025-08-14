@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const RotatingText = ({ text }: { text: string }) => {
-  const characters = text.split('');
+  const characters = Array.from(text);
   return (
     <div className="absolute w-full h-full">
       <motion.div
