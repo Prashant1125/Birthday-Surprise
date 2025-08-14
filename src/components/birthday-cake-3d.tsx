@@ -44,7 +44,7 @@ export function BirthdayCake3D() {
         style={{ transformStyle: 'preserve-3d' }}
       >
         <div className="w-full h-full rounded-2xl shadow-2xl object-cover bg-white flex items-center justify-center text-center p-6">
-          <span className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-transparent bg-clip-text">
+          <span className="text-3xl md:text-4xl font-bold text-[#1A237E]">
             Krishna is ever your guide and support
           </span>
         </div>
