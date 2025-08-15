@@ -13,7 +13,7 @@ const ConfettiPiece = ({ x, y, rotation, color }: { x: number; y: number; rotati
         left: `${x}%`,
         top: `${y}%`,
         backgroundColor: color,
-        width: '10-px',
+        width: '10px',
         height: '10px',
         opacity: 0,
       }}
@@ -44,19 +44,20 @@ const Balloon = ({ x, delay }: { x: number; delay: number }) => {
         color,
       }}
       animate={{
-        y: ['0px', '-100vh'],
+        y: ['0px', '-120vh'],
       }}
       transition={{
-        duration: 5 + Math.random() * 5,
+        duration: 8 + Math.random() * 5,
         delay,
         repeat: Infinity,
         repeatType: 'loop',
         ease: 'linear',
       }}
+      className="w-12 h-16 md:w-16 md:h-20"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="60" height="80" viewBox="0 0 24 28">
-        <path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12c0 5.53 4.47 10 10 10s10-4.47 10-10C22 6.47 17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-        <path fill="currentColor" d="M11 24h2v4h-2z"/>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 28" fill="currentColor">
+        <path d="M12 2C6.47 2 2 6.47 2 12c0 5.53 4.47 10 10 10s10-4.47 10-10C22 6.47 17.53 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        <path d="M11 24h2v4h-2z"/>
       </svg>
     </motion.div>
   );
@@ -75,7 +76,7 @@ export function HeroSection() {
       Tone.start();
     }
     
-    const musicButton = document.querySelector('button.fixed.bottom-4.right-4') as HTMLButtonElement | null;
+    const musicButton = document.querySelector('button[data-music-control]') as HTMLButtonElement | null;
     if(musicButton) {
       const isPlaying = musicButton.getAttribute('data-playing') === 'true';
       if (!isPlaying) {
@@ -134,13 +135,13 @@ export function HeroSection() {
               className="space-y-4"
             >
                 <div className="flex justify-center items-center gap-2">
-                    <SparkleIcon className="w-8 h-8 text-yellow-300" />
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white drop-shadow-2xl glow">
+                    <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-300" />
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white drop-shadow-2xl glow">
                         Happy Birthday,
                     </h1>
-                     <SparkleIcon className="w-8 h-8 text-yellow-300" />
+                     <SparkleIcon className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-300" />
                 </div>
-              <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white drop-shadow-2xl glow">
+              <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-white drop-shadow-2xl glow">
                 Sakhii!
               </h1>
             </motion.div>

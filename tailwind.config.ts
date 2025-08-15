@@ -101,11 +101,11 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'waving-text': 'wave-animation 1.5s infinite',
+        'waving-text': 'wave-animation 3s infinite',
         'gradient-bg': 'gradient-animation 15s ease infinite',
         'spin-slow': 'spin-slow 10s linear infinite',
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require('framer-motion')],
+  plugins: [require('tailwindcss-animate')],
 } satisfies Config;

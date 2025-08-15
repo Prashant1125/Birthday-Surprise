@@ -23,7 +23,10 @@ const Equalizer = () => (
 
 export default function MusicControl() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const playerRef = useRef<Tone.Player | null>(null);
+  const synthRef = useRef<Tone.Synth | null>(null);
+  const partRef = useRef<Tone.Part | null>(null);
+  const [isInitialized, setIsInitialized] = useState(false);
+
 
   useEffect(() => {
     // Radha Kaise Na Jale notes (simplified)
@@ -38,23 +41,30 @@ export default function MusicControl() {
       ['E4', '2n']
     ];
     
-    const synth = new Tone.Synth().toDestination();
-    const part = new Tone.Part((time, note) => {
-      synth.triggerAttackRelease(note.note, note.duration, time);
+    synthRef.current = new Tone.Synth().toDestination();
+    partRef.current = new Tone.Part((time, note) => {
+      synthRef.current?.triggerAttackRelease(note.note, note.duration, time);
     }, radhaKaiseNaJale.map(([note, duration], i) => ({ time: i * 0.4, note, duration }))).start(0);
     
-    part.loop = true;
-    part.loopEnd = radhaKaiseNaJale.length * 0.4;
+    partRef.current.loop = true;
+    partRef.current.loopEnd = radhaKaiseNaJale.length * 0.4;
+
+    setIsInitialized(true);
     
     // Clean up on unmount
     return () => {
-      part.dispose();
-      synth.dispose();
+      partRef.current?.dispose();
+      synthRef.current?.dispose();
     };
   }, []);
 
   const togglePlay = async () => {
-    await Tone.start();
+    if (!isInitialized) return;
+    
+    if (Tone.context.state !== 'running') {
+      await Tone.start();
+    }
+
     if (isPlaying) {
       Tone.Transport.pause();
       setIsPlaying(false);
@@ -66,6 +76,8 @@ export default function MusicControl() {
 
   return (
     <Button
+      data-music-control
+      data-playing={isPlaying}
       onClick={togglePlay}
       variant="secondary"
       className={cn(
